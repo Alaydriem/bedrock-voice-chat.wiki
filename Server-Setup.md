@@ -8,10 +8,12 @@ Bedrock Voice Chat requires a server-side behavior pack in order to determine pl
 
 3. If you are _not_ using a pre-generated pack that has your access token and server address embeeded into the pack, add the following to your `config/default/variables.json` file on the server.
 
+```
     {
         "bvc_access_token": "<YOUR_TOKEN_DEFINED_FROM_HCL_HERE>",
         "bvc_server": "https://YOUR_BVC_SERVER_FQDN"
     }
+```
 
 4. Update your config/default/permissions.json to have the following:
 
