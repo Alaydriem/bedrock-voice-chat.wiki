@@ -17,6 +17,7 @@ Bedrock Voice Chat requires a server-side behavior pack in order to determine pl
 
 4. Update your config/default/permissions.json to have the following:
 
+```
 {
     "allowed_modules": [
         "@minecraft/server-gametest",
@@ -27,5 +28,6 @@ Bedrock Voice Chat requires a server-side behavior pack in order to determine pl
         "@minecraft/server-net"
     ]
 }
+```
 
 5. Start BDS Server.
