@@ -3,7 +3,7 @@ Bedrock Voice Chat provides several customizable settings to enhance your experi
 ## Audio Settings
 The Audio settings page allows you to modify your individual audio settings, including your input and output device, and any audio modifications
 
-<img width="1356" height="803" alt="Screenshot 2025-10-21 203054" src="https://github.com/user-attachments/assets/57d49ffb-5411-4a6d-a834-89eb14122a47" />
+<img alt="Screenshot 2025-10-21 203054" src="https://github.com/user-attachments/assets/57d49ffb-5411-4a6d-a834-89eb14122a47" />
 
 ### Audio Input and Output Device
 
@@ -30,6 +30,6 @@ BVC also comes with a "AI" audio filtering model that can help filter out unwant
 
 Audio recordings enable you to download previously recorded audio settings, and export individual players to dedicated WAV or MP3 audio files
 
-<img width="1354" height="796" alt="Screenshot 2025-10-21 203102" src="https://github.com/user-attachments/assets/a932edf7-38de-4559-9991-7b580ef1eaaa" />
+<img alt="Screenshot 2025-10-21 203102" src="https://github.com/user-attachments/assets/a932edf7-38de-4559-9991-7b580ef1eaaa" />
 
 > This feature is currently in Alpha, and requires access to a special build of BVC to access.
