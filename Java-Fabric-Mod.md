@@ -1,6 +1,6 @@
 For cross-platform servers, Bedrock Voice Chat also supports server-side positioning data to be relayed from Java servers that run fabric.
 
-### Requirements
+Installation is straightforward
 
 1. Download and add [fabric-api](https://modrinth.com/mod/fabric-api?version=1.21.11) to your server's `mods` folder.
 2. Download and add bedrock-voice-chat.jar to your server's `mods` folder
@@ -13,3 +13,5 @@ For cross-platform servers, Bedrock Voice Chat also supports server-side positio
     "minimumPlayers": 1
 }
 ```
+
+4. Start your Java server normally
