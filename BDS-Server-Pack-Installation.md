@@ -2,11 +2,11 @@ Bedrock Voice Chat requires a server-side behavior pack in order to determine pl
 
 1. Download the latest behavior pack from the Github Releases page. This will be provided as either a zip file or an mcpack
 
-2. Upload the pack to your BDS Server instance to the _root_ behavior_packs directory.
+2. Upload the pack to your BDS Server instance to the _root_ behavior_packs directory. There is not need to extract this.
 
 > Do not upload the pack to your worlds folder, as you may inadvertently expose BVC Server endpoint, and API keys in any public downloads.
 
-3. If you are _not_ using a pre-generated pack that has your access token and server address embeeded into the pack, add the following to your `config/default/variables.json` file on the server.
+3. If you are _not_ using a pre-generated pack that has your access token and server address embedded into the pack, add the following to your `config/default/variables.json` file on the server.
 
 ```
     {
