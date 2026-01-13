@@ -12,7 +12,7 @@ Be sure to configure `config/bedrock-voice-chat.json` as well before starting yo
 {
     "bvcServer": "https://your-bvc-server-fqdn.tld",
     "accessToken": "<REPLACE_WITH_YOUR_ACCESS_TOKEN>",
-    "minimumPlayers": 1
+    "minimumPlayers": 2
 }
 ```
 
@@ -28,10 +28,15 @@ Manual installation is done as follows
 {
     "bvcServer": "https://your-bvc-server-fqdn.tld",
     "accessToken": "<REPLACE_WITH_YOUR_ACCESS_TOKEN>",
-    "minimumPlayers": 1
+    "minimumPlayers": 2
 }
 ```
 
 4. Start your Java server normally
 
 # PaperMC Server
+
+# Geyser
+BVC should run on Geyser servers running a supported launcher such as Fabric. Configure your Java mod as you would normally, then have clients connect to your BVC server instance. Clients should be able to hear each other normally.
+
+Please report any issues with Java mods as Github issues
