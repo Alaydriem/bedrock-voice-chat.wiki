@@ -1,4 +1,4 @@
-For cross-platform servers, Bedrock Voice Chat also supports server-side positioning data to be relayed from Java servers that run fabric.
+For cross-platform servers, Bedrock Voice Chat also supports server-side positioning data to be relayed from Java servers.
 
 ### Modrinth
 
@@ -14,6 +14,7 @@ Be sure to configure `config/bedrock-voice-chat.json` as well before starting yo
 }
 ```
 
+# Fabric Servers
 ### Manual Installation
 Manual installation is done as follows
 
@@ -30,3 +31,5 @@ Manual installation is done as follows
 ```
 
 4. Start your Java server normally
+
+# PaperMC Server
