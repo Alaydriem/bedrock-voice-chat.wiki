@@ -128,4 +128,12 @@ WantedBy=timers.target
 
 Once BVC is running you can inspect the logs via journalctl -xf -u bedrock-voice-chat to ensure it's running, then connect to it from your client.
 
+## Azure Client ID
+Bedrock Voice Chat uses a single Microsoft OAuth2 client for authentication. In your server config you MUST use `a17f9693-f01f-4d1d-ad12-1f179478375d` to validate players.
+
+Here are the permissions that will be requested.
+<img width="1001" height="167" alt="Screenshot 2026-01-13 at 11 10 24" src="https://github.com/user-attachments/assets/9e60b5ea-4902-4516-b23b-b8a0e2db2154" />
+
+
+
 ## Docker Installation
