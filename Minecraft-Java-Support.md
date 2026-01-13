@@ -1,5 +1,7 @@
 For cross-platform servers, Bedrock Voice Chat also supports server-side positioning data to be relayed from Java servers.
 
+BVC should work with any Java servers running Fabric (with more support for other launchers coming soon). Game servers that utilize Geyser or similar tools can take advantage of BVC as well.
+
 ### Modrinth
 
 The java server companion fabric mod is available on Modrinth for convenience.
