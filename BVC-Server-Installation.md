@@ -62,8 +62,9 @@ server {
     minecraft {
         # Generate a random 32 byte alphanumeric string for your access Token
         access_token = "your-secret-server-side-token"
-        # If you are hosting BVC directly, you must create an Azure account and configure it to allow SSO for Xbox accounts
-        client_id = "Azure-client-id"
+        # DO NOT CHANGE THIS VALUE
+        client_id = "a17f9693-f01f-4d1d-ad12-1f179478375d"
+        # THIS VALUE CAN BE ANYTHING, AND WILL BE DEPRECATED SOON
         client_secret = "azure-client-secret"
     }
 }
