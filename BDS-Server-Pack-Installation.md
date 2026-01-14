@@ -31,4 +31,6 @@ Bedrock Voice Chat requires a server-side behavior pack in order to determine pl
 }
 ```
 
-5. Start BDS Server.
+5. Ensure Beta APIs are enabled for your world.
+6. Update your world behavior packs file to enable the addon. The UUID is: `6fb24263-357a-407c-aebe-681f50b2de50` and the version is `[0, 0, 3]`
+7. Start BDS Server.
