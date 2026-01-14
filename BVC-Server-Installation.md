@@ -22,12 +22,12 @@ Hetzner provides a $25 signup credit which you can use immediately
 
 Bedrock Voice chat is _primarily_ CPU bound -- performance issues can generally be solved by increasing the number of CPU cores as opposed to memory. I recommend having at least 2 vcpus for smaller servers, then scaling up from there.
 
-## Linux/Windows Server Installation
+## Linux/Windows Server General Installation
 
 1. Download the bedrock voice chat server for your platform, and upload it to the `/opt/bvc` directory -- creating it if necessary.
 2. Procure a domain name, and direct an A record to the IP address of your server. Consider Cloudflare as a free DNS provider, and namecheap as a domain registrar.
 3. Procure a TLS certificate via CertBot, WinAcme, or any other ACME provider. 
-4. In your `/opt/bvc` directory, create a config.hcl file with the following configuration. Be sure to replace any outlined values:
+4. In your directory where the server is downloaded to, create a config.hcl file with the following configuration. Be sure to replace any outlined values:
 
 ```
 server {
@@ -134,6 +134,50 @@ Bedrock Voice Chat uses a single Microsoft OAuth2 client for authentication. In 
 Here are the permissions that will be requested.
 <img width="1001" height="167" alt="Screenshot 2026-01-13 at 11 10 24" src="https://github.com/user-attachments/assets/9e60b5ea-4902-4516-b23b-b8a0e2db2154" />
 
+## Player Allowlist
 
+Bedrock Voice Chat by default has a deny-all approach - only users who BDS sends over can login and connect to voice chat. #64 will enable a cli tool to add users to the initial allow list. Until then, you can add users to the allow list by sending a POST request to your server with the player information:
 
+Be sure to update your hostname, x-mc-access-token, and the player game as it is returned from Xbox Live services
+```
+curl  -X POST \
+  'https://your.server.hostname.com/api/position' \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json' \
+  --header 'X-MC-Access-Token: <your-x-mc-access-token>' \
+  --data-raw '{
+  "game": "minecraft",
+  "players": [
+    // Repeat this block for each player
+    {
+      "name": "Player1",
+      "dimension": "overworld",
+      "coordinates": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "orientation": {
+        "x": 0,
+        "y": 120
+      },
+      "deafen": false
+    },
+    {
+      "name": "Player2",
+      "dimension": "overworld",
+      "coordinates": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "orientation": {
+        "x": 0,
+        "y": 120
+      },
+      "deafen": false
+    },
+  ]
+}'
+```
 ## Docker Installation
