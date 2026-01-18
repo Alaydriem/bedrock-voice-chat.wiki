@@ -60,7 +60,7 @@ server {
     }
 
     minecraft {
-        # Generate a random 32 byte alphanumeric string for your access Token
+        # Generate a 32 alphanumberic password from https://bitwarden.com/password-generator/
         access_token = "your-secret-server-side-token"
         # DO NOT CHANGE THIS VALUE
         client_id = "a17f9693-f01f-4d1d-ad12-1f179478375d"
