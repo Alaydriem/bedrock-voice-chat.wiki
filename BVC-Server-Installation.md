@@ -29,12 +29,12 @@ Bedrock Voice chat is _primarily_ CPU bound -- performance issues can generally 
 3. Procure a TLS certificate via CertBot, WinAcme, or any other ACME provider. 
 4. In your directory where the server is downloaded to, create a config.hcl file with the following configuration. Be sure to replace any outlined values:
 
-```
+```json
 server {
     listen = "0.0.0.0"
     port = 443
     quic_port = 8443
-    # This should be the public IP address of yor server
+    # This should be the public IP address of your server
     public_addr = "127.0.0.1"
     tls {
         names = [
@@ -64,8 +64,6 @@ server {
         access_token = "your-secret-server-side-token"
         # DO NOT CHANGE THIS VALUE
         client_id = "a17f9693-f01f-4d1d-ad12-1f179478375d"
-        # THIS VALUE CAN BE ANYTHING, AND WILL BE DEPRECATED SOON
-        client_secret = "azure-client-secret"
     }
 }
 
