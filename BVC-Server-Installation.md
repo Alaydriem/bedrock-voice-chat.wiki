@@ -29,7 +29,7 @@ Bedrock Voice chat is _primarily_ CPU bound -- performance issues can generally 
 3. Procure a TLS certificate via CertBot, WinAcme, or any other ACME provider. 
 4. In your directory where the server is downloaded to, create a config.hcl file with the following configuration. Be sure to replace any outlined values:
 
-```json
+```hcl
 server {
     listen = "0.0.0.0"
     port = 443
