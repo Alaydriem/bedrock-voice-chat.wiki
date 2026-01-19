@@ -30,59 +30,34 @@ Bedrock Voice chat is _primarily_ CPU bound -- performance issues can generally 
 4. In your directory where the server is downloaded to, create a config.hcl file with the following configuration. Be sure to replace any outlined values:
 
 ```hcl
+
+# This Configuration will work with Beta.2
+# Beta.1 Configuration can be accessed by viewing this page's history
+
 server {
-    listen = "0.0.0.0"
+    # Set this to :443 for convenience. If you're proxying BVC you can change this, just be aware that clients will need to manually enter the port
     port = 443
-    quic_port = 8443
-    # This should be the public IP address of your server
-    public_addr = "127.0.0.1"
     tls {
         names = [
-            # Outline any and all IP addresses you intend to use, along with any FQDN names you want to use to access BVC.
-            # This should include the public IP of your server, and the domain name you want your end users to utilize
             "127.0.0.1",
-            "10.57.2.4",
-            "10.57.140.181",
-            "your-fqdn.com"
+            # Replace with your actual public IP(s)
+            "203.0.113.1",
+            # The public hostname you want players to access Bedrock Voice Chat from
+            "your.hostname.tld"
         ]
         ips  = [
-            # Repeat any IP addresses here
             "127.0.0.1",
-            "10.57.2.4",
-            "10.57.140.181"
+            # Replace with your actual public IP(s)
+            "203.0.113.1"
         ]
-        # Specify the directory you want BVC to store it's encryption certificates at. I recommend `/opt/bvc/certificates`
-        certs_path = "/path/to/certificates/directory"
-        # This is the path to your TLS certificate for your FQDN
-        certificate = "/path/to/fqdn.com-chain.pem"
-        # The path to your key file for your FQDN
-        key = "/path/to/fqdn.com-key.pem"
+        certificate = "/path/to/certificate-chain.pem"
+        key = "/path/to/certificate-key.pem"
     }
 
     minecraft {
         # Generate a 32 alphanumberic password from https://bitwarden.com/password-generator/
-        access_token = "your-secret-server-side-token"
-        # DO NOT CHANGE THIS VALUE
-        client_id = "a17f9693-f01f-4d1d-ad12-1f179478375d"
-        # LEAVE BLANK
-        client_secret = ""
+        access_token = "CFCU15OQ1xzhfRTJuZora1TWmBGePvsp"
     }
-}
-
-log {
-    level = "info"
-    out = "stdout"
-}
-
-voice {
-    broadcast_range = 32
-    crouch_distance_multiplier = 1
-    whisper_distance_multiplier = 0.5
-}
-
-database {
-    scheme = "sqlite3"
-    database = "/path/to/bvc.sqlite3"
 }
 ```
 
