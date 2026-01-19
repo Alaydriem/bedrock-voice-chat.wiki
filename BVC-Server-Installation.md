@@ -56,7 +56,7 @@ server {
 
     minecraft {
         # Generate a 32 alphanumberic password from https://bitwarden.com/password-generator/
-        access_token = "CFCU15OQ1xzhfRTJuZora1TWmBGePvsp"
+        access_token = "AnskfLqzP3vP3GgZZrpYLNj6xBNJ4F2LEbCT"
     }
 }
 ```
