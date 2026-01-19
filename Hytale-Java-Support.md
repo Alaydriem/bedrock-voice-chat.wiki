@@ -122,16 +122,12 @@ Use this configuration to run the BVC server within your Hytale server:
 
 For embedded mode, you'll need valid TLS certificates. You can:
 
-### Option 1: Self-Signed Certificate (Testing Only)
-- Generate using OpenSSL or similar tools
-- **Not recommended for production** (clients will see security warnings)
-
-### Option 2: Let's Encrypt (Recommended)
+### Option 1: Let's Encrypt (Recommended)
 - Free, automated certificates
 - Requires a domain name
 - Certificates auto-renew
 
-### Option 3: Commercial Certificate
+### Option 2: Commercial Certificate
 - Purchase from a certificate authority
 - Provides maximum compatibility
 
@@ -231,18 +227,3 @@ The `PublicAddr` should be:
 1. **Public address**: Ensure `PublicAddr` matches your actual public IP/domain
 2. **Firewall**: Check that your firewall allows UDP traffic on port 8443
 3. **TLS names**: Verify `TlsNames` includes all addresses clients might use to connect
-
-### Performance issues
-
-1. **Broadcast range**: Reduce `BroadcastRange` to limit voice chat distance
-2. **Minimum players**: Increase to prevent activation with too few players
-3. **Server resources**: Monitor CPU and bandwidth usage
-
----
-
-## Support
-
-For issues, feature requests, or questions:
-- Report bugs on [GitHub Issues](https://github.com/your-repo/issues)
-- Join the community Discord
-- Check the [documentation](https://docs.bedrockvc.stream)
