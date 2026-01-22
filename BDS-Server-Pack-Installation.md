@@ -12,7 +12,7 @@ Bedrock Voice Chat requires a server-side behavior pack in order to determine pl
     {
         "bvc_access_token": "<YOUR_TOKEN_DEFINED_FROM_HCL_HERE>",
         "bvc_server": "https://YOUR_BVC_SERVER_FQDN",
-        "bvc_debug": false // Set to TRUE if you want single player positional data to be sent
+        "bvc_debug": false
     }
 ```
 
