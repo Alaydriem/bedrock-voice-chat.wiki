@@ -1,31 +1,15 @@
-Bedrock Voice Chat authenticates you against your Xbox (Microsoft) account to validate your identity and help secure any messages between both you and other players.
+Bedrock Voice Chat authenticates you against your Xbox (Microsoft) / or your Hytale account, based upon the game to validate your identity and help secure any messages between both you and other players.
 
 ---
 
 ## First Time Logging In
 
-If this is your _first_ time connecting to a BVC server, make sure you _first_ connect to the BDS server instance. BVC utilizes BDS' allowlist.json users to determine who has access, and requires you to initially connect to the server to broadcast this information.
+If this is your _first_ time connecting to a BVC server, make sure you _first_ connect to the BDS or Hytale server instance. BVC utilizes BDS' allowlist.json users to determine who has access, and requires you to initially connect to the server to broadcast this information.
 
-> As a convenience, server operators may wish to pre-whitelist players by sending a POST request to `/api/mc` with all the players who will be joining their server. This will add them to BVC's allow list ahead of time
+Server operators can pre-whitelist players by using the following command:
 
 ```
-[
-  {
-    "name": "Alaydriem",
-    "dimension": "overworld",
-    "coordinates": {
-      "x": 336.0,
-      "y": 78.0,
-      "z": -690.0
-    },
-    "orientation": {
-      "x": 0,
-      "y": 120
-    },
-    "deafen": false
-  },
-  // { .. repeat for all players } 
-]
+bedrock-voice-chat-server user add --player test --game hytale|minecraft
 ```
 
 ## Signing In
