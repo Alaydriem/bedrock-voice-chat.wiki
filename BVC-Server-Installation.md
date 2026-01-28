@@ -111,48 +111,10 @@ Here are the permissions that will be requested.
 
 ## Player Allowlist
 
-Bedrock Voice Chat by default has a deny-all approach - only users who BDS sends over can login and connect to voice chat. #64 will enable a cli tool to add users to the initial allow list. Until then, you can add users to the allow list by sending a POST request to your server with the player information:
+Bedrock Voice Chat by default has a deny-all approach - only users who your server sends over can login and connect to voice chat. Users can be whitelisted manually by using the following command
 
-Be sure to update your hostname, x-mc-access-token, and the player game as it is returned from Xbox Live services
 ```
-curl  -X POST \
-  'https://your.server.hostname.com/api/position' \
-  --header 'Content-Type: application/json' \
-  --header 'Accept: application/json' \
-  --header 'X-MC-Access-Token: <your-x-mc-access-token>' \
-  --data-raw '{
-  "game": "minecraft",
-  "players": [
-    // Repeat this block for each player
-    {
-      "name": "Player1",
-      "dimension": "overworld",
-      "coordinates": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-      },
-      "orientation": {
-        "x": 0,
-        "y": 120
-      },
-      "deafen": false
-    },
-    {
-      "name": "Player2",
-      "dimension": "overworld",
-      "coordinates": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-      },
-      "orientation": {
-        "x": 0,
-        "y": 120
-      },
-      "deafen": false
-    },
-  ]
-}'
+bedrock-voice-chat-server user add --player test --game hytale|minecraft
 ```
+
 ## Docker Installation
