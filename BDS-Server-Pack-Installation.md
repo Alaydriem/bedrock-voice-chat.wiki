@@ -34,3 +34,13 @@ Bedrock Voice Chat requires a server-side behavior pack in order to determine pl
 5. Ensure Beta APIs are enabled for your world.
 6. Update your world behavior packs file to enable the addon. The UUID is: `6fb24263-357a-407c-aebe-681f50b2de50` and the version is `[0, 0, 3]`
 7. Start BDS Server.
+
+----
+
+### Troubleshooting
+
+1. Set `content-log-console-output-enabled=true` in your server.properties file to see the connection event data. If you don't see `[BVC] Connecting to: <host>` then BDS isn't relaying player data to the server.
+2. Make sure you whitelist your players first in BVC Server so they can login to the app.
+3. BVC will only send player data if there's two or more people online as a bandwidth saving measure. You can override this by setting `bvc_debug` to `true` instead then restarting your server.
+4. Make sure `/api/config` is returning a valid JSON response to validate your server is up
+5. Query GET /api/position with your Token as `X-MC-Access-Token` to peek at player positions on the server. If this is empty then BDS isn't relaying position data.
