@@ -1,3 +1,5 @@
+Download the Stream Deck App at: https://marketplace.elgato.com/product/bedrock-voice-chat-c5a151d6-3669-487f-9548-bfe689e50203
+
 The Stream Deck App is a companion app for Bedrock Voice Chat that allows you to control various aspects of BVC - primarily recording, muting, and deafening.
 
 To use the Stream Deck App first enable the websocket server in the Bedrock Voice Chat app settings
