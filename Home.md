@@ -52,6 +52,8 @@ Here's the important part: the BVC Server is NOT a plugin or mod - it's its own 
 
 ### Installation Steps - Follow This Order
 
+If you're a visual person, there's also an installation video available over on Youtube: https://www.youtube.com/watch?v=0ciAc_d81a0
+
 #### Step 1: Install the addon or mod on your Minecraft server
 
 Pick the guide that matches your server type:
