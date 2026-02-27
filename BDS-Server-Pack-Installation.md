@@ -44,3 +44,10 @@ Bedrock Voice Chat requires a server-side behavior pack in order to determine pl
 3. BVC will only send player data if there's two or more people online as a bandwidth saving measure. You can override this by setting `bvc_debug` to `true` instead then restarting your server.
 4. Make sure `/api/config` is returning a valid JSON response to validate your server is up
 5. Query GET /api/position with your Token as `X-MC-Access-Token` to peek at player positions on the server. If this is empty then BDS isn't relaying position data.
+
+<!-- metadata
+title: "BDS Server Behavior Pack Installation"
+topic: bds-installation
+tags: rag
+-->
+

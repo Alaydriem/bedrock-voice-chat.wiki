@@ -26,3 +26,9 @@ Wav files can be _particularly_ large since bwav data is effectively raw PCM. Be
 render up to 7-21 GB of Wav files.
 
 Additional renderers will be added soon to assist with PCM size.
+
+<!-- metadata
+title: "Recording Voice Chat Sessions"
+topic: recording
+tags: rag
+-->

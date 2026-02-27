@@ -33,3 +33,9 @@ Audio recordings enable you to download previously recorded audio settings, and 
 <img alt="Screenshot 2025-10-21 203102" src="https://github.com/user-attachments/assets/a932edf7-38de-4559-9991-7b580ef1eaaa" />
 
 > This feature is currently in Alpha, and requires access to a special build of BVC to access.
+
+<!-- metadata
+title: "BVC Client Settings"
+topic: settings
+tags: rag
+-->

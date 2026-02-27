@@ -25,3 +25,10 @@ The deafen button will mute all incoming audio
 Individual player audio can be adjusted per-player using the controls in the player tile. Individual player audio can be muted entirely or changed from 0 to 150% of their given input. When adjusting player volume you should adjust it within the 0-24 block range, as this will be the default volume before any gain attenuation is performed on that player.
 
 > Note that muting a player does not prevent them from hearing you.
+
+<!-- metadata
+title: "Managing Player Audio in BVC"
+topic: audio
+tags: rag
+-->
+

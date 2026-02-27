@@ -118,3 +118,9 @@ bedrock-voice-chat-server user add --player test --game hytale|minecraft
 ```
 
 ## Docker Installation
+
+<!-- metadata
+title: "BVC Server Installation Guide"
+topic: server-installation
+tags: rag
+-->

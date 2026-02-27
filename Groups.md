@@ -18,3 +18,9 @@ Joining a group will allow you to hear all conversations in that group. Your ico
 
 ## Group Security
 While all communication for BVC is fully end-to-end encrypted, any player in the group can hear you at any time, and may be recorded by other players.
+
+<!-- metadata
+title: "Voice Chat Groups in BVC"
+topic: groups
+tags: rag
+-->

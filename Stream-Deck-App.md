@@ -15,3 +15,10 @@ And then mirror your configuration (port, host if different from your localhost,
 ---
 
 Current releases: https://github.com/Alaydriem/bedrock-voice-chat-streamdeck/releases
+
+<!-- metadata
+title: "Stream Deck Integration for BVC"
+topic: stream-deck
+tags: rag
+-->
+

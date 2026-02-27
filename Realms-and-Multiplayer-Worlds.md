@@ -1,13 +1,3 @@
----
-title: Can I use Bedrock Voice Chat on Realms or Multiplayer Worlds?
-topic: realms
-tags: rag
-see_also:
-  - label: "FAQ Discussion"
-    url: "https://discord.com/channels/1158951318166183936/1466980955876098141"
-
----
-
 Currently, No. Bedrock Voice Chat only works on Bedrock Dedicated Servers or cross-platform Java Servers. You can support the development for Realms + Multiplayer worlds by supporting Bedrock Voice Chat: https://discord.com/channels/1158951318166183936/1466979335255752899
 
 Sponsors and Supporters will be the first to get access realms and mp support. Your support enables me to dedicate time to working on solving this problem for all of us. : )
@@ -34,3 +24,12 @@ Single player worlds are kind of in a similar boat - you can't install server ad
 My goal here is make sure whatever solution we have for realms and multi-player servers works regardless of the version of Minecraft you're playing - so whether you're on console, mobile, PC or in Java. It should just work and the setup should be the same. I don't want to offer a solution that only works for mobile but not our console brethren.
 
 I have an idea of what could work for this, but as this evolves I'll share more info.
+
+<!-- metadata
+title: "Can I use Bedrock Voice Chat on Realms or Multiplayer Worlds?"
+topic: realms
+tags: rag
+see_also:
+  - label: "FAQ Discussion"
+    url: "https://discord.com/channels/1158951318166183936/1466980955876098141"
+-->

@@ -126,3 +126,9 @@ Currently Bedrock Voice Chat does not integrate with simple voice chat, however 
 # Support
 
 Please report any issues with Java mods or plugins as [GitHub issues](https://github.com/your-repo/issues).
+
+<!-- metadata
+title: "Minecraft Java Server Support for BVC"
+topic: java-server
+tags: rag
+-->

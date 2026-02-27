@@ -227,3 +227,9 @@ The `PublicAddr` should be:
 1. **Public address**: Ensure `PublicAddr` matches your actual public IP/domain
 2. **Firewall**: Check that your firewall allows UDP traffic on port 8443
 3. **TLS names**: Verify `TlsNames` includes all addresses clients might use to connect
+
+<!-- metadata
+title: "Bedrock Voice Chat for Hytale Servers"
+topic: hytale
+tags: rag
+-->

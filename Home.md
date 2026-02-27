@@ -122,3 +122,9 @@ If you want to help with that process the links are 👆. The sooner we reach th
 - Players are connecting to the BVC Server (not your Minecraft server)
 
 Still stuck? Make sure you completed all three steps in order before asking for help. The most common issue is the BVC Server not being accessible or not running. Head over to [Discord](https://discord.gg/MAHckcEATj) for additional support, or open a Github issue.
+
+<!-- metadata
+title: "Getting Started with Bedrock Voice Chat"
+topic: getting-started
+tags: rag
+-->
