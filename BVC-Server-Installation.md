@@ -4,7 +4,7 @@ Bedrock Voice Chat utilizes dedicated server component that coordinates player s
 
 ## Bedrock Voice Chat as a Service
 
-Don't want to host BVC on your own? Consider our hosted option, coming soon.
+Don't want to manage your own BVC server? Consider our hosted option, coming soon.
 
 ## Promoted Hosting Providers
 
@@ -123,4 +123,9 @@ bedrock-voice-chat-server user add --player test --game hytale|minecraft
 title: "BVC Server Installation Guide"
 topic: server-installation
 tags: rag
+see_also:
+  - label: "Realms Support"
+    url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/Realms-and-Multiplayer-Worlds"
+  - label: "Local and Locally Hosted Worlds"
+    url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/Local-and-Self-Hosted-Worlds"
 -->

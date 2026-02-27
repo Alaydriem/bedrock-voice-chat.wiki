@@ -45,7 +45,7 @@ BVC consists of three separate components that work together:
 
 3. The Client Apps (Windows, iOS, Android) that your players install on their devices. These apps connect directly to your BVC Server (not your Minecraft server) to send and receive voice data.
 
-Here's the important part: the BVC Server is NOT a plugin or mod - it's its own standalone executable that you need to host somewhere. Most commercial Minecraft hosting providers don't allow you to run custom executables like this, so you'll likely need to host it yourself on your own hardware, a VPS, or a separate hosting service.
+Here's the important part: the BVC Server is NOT a plugin or mod - it's its own standalone executable that you need to run on a dedicated machine. Most commercial Minecraft hosting providers don't allow you to run custom executables like this, so you'll need to run it on your own hardware, a VPS, or a separate hosting service.
 
 
 <hr />
@@ -127,4 +127,9 @@ Still stuck? Make sure you completed all three steps in order before asking for 
 title: "Getting Started with Bedrock Voice Chat"
 topic: getting-started
 tags: rag
+see_also:
+  - label: "Realms Support"
+    url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/Realms-and-Multiplayer-Worlds"
+  - label: "Local and Locally Hosted Worlds"
+    url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/Local-and-Self-Hosted-Worlds"
 -->
