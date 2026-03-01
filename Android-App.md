@@ -3,7 +3,7 @@ From your Android phone or web browser use one the following links to get access
 https://play.google.com/store/apps/details?id=com.alaydriem.bvc.client
 https://play.google.com/apps/testing/com.alaydriem.bvc.client
 
-The current build supports Android 16, 15, 14, and 13. Additional device support requires further investigation and time to add.
+The current build supports Android 16, 15, 14, 13, 12, and 11. Android 10 and below will not be supported.
 
 Please search the forum before posting a support question, as your question may have already been answered! If you encounter a crash, feel free to add to an existing thread on-topic, or open a new thread in ⁠bedrock-voice-chat-discussion with details about the crash or log and I will investigate at the next opportunity.
 
