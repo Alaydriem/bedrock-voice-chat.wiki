@@ -22,6 +22,14 @@ Hetzner provides a $25 signup credit which you can use immediately
 
 Bedrock Voice chat is _primarily_ CPU bound -- performance issues can generally be solved by increasing the number of CPU cores as opposed to memory. I recommend having at least 2 vcpus for smaller servers, then scaling up from there.
 
+## Docker Installation
+
+```
+docker run -d --restart=always -p 443:443/tcp -p 8443:8443/udp -p 8444:8444/udp -v${PWD-.}:/data ghcr.io/alaydriem/bedrock-voice-chat/server:<version>
+```
+
+Mount your config.hcl + certificates to the data directory. BVC's configuration file is consistent across deployment styles.
+
 ## Linux/Windows Server General Installation
 
 1. Download the bedrock voice chat server for your platform, and upload it to the `/opt/bvc` directory -- creating it if necessary.
@@ -116,14 +124,6 @@ Bedrock Voice Chat by default has a deny-all approach - only users who your serv
 ```
 bedrock-voice-chat-server user add --player test --game hytale|minecraft
 ```
-
-## Docker Installation
-
-```
-docker run -d --restart=always -p 443:443/tcp -p 8443:8443/udp -p 8444:8444/udp -v${PWD-.}:/data ghcr.io/alaydriem/bedrock-voice-chat/server:<version>
-```
-
-Mount your config.hcl + certificates to the data directory. BVC's configuration file is the same.
 
 <!-- metadata
 title: "BVC Server Installation Guide"
