@@ -78,7 +78,7 @@ KillSignal=SIGTERM
 KillMode=mixed
 TimeoutStopSec=5s
 [Install]
-WantedBy=multi-user.targe
+WantedBy=multi-user.target
 ```
 
 And enable it via `systemctl enable bedrock-voice-chat`.
@@ -118,6 +118,12 @@ bedrock-voice-chat-server user add --player test --game hytale|minecraft
 ```
 
 ## Docker Installation
+
+```
+docker run -d --restart=always -p 443:443/tcp -p 8443:8443/udp -p 8444:8444/udp -v${PWD-.}:/data ghcr.io/alaydriem/bedrock-voice-chat/server:<version>
+```
+
+Mount your config.hcl + certificates to the data directory. BVC's configuration file is the same.
 
 <!-- metadata
 title: "BVC Server Installation Guide"
