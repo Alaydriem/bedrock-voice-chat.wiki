@@ -1,53 +1,57 @@
-Bedrock Voice Chat requires a server-side behavior pack in order to determine player positioning for proximity chat. Server operators must have this pack installed and running before you can connect to a Bedrock Voice Chat Instance.
+Bedrock Voice Chat requires a server-side behavior pack to relay player positioning data to the BVC Server. Operators must install and configure this pack before any client can connect.
 
-1. Download the latest behavior pack from the Github Releases page. This will be provided as either a zip file or an mcpack
+## Installation
 
-2. Upload the pack to your BDS Server instance to the _root_ behavior_packs directory. There is not need to extract this.
+1. Download the latest behavior pack from the [Github Releases](https://github.com/Alaydriem/bedrock-voice-chat/releases) page (`.zip` or `.mcpack`).
+2. Place the pack in your BDS instance's **root** `behavior_packs/` directory. Do **not** extract.
 
-> Do not upload the pack to your worlds folder, as you may inadvertently expose BVC Server endpoint, and API keys in any public downloads.
+> Never upload the pack to your `worlds/` folder — doing so can leak your BVC server URL and access token if the world is shared.
 
-3. If you are _not_ using a pre-generated pack that has your access token and server address embedded into the pack, add the following to your `config/default/variables.json` file on the server.
+3. If you are not using a pre-baked pack with credentials embedded, create or edit `config/default/variables.json`:
 
+```json
+{
+    "bvc_access_token": "<MUST_MATCH_server.minecraft.access_token_FROM_config.hcl>",
+    "bvc_server": "https://your.bvc-server.tld",
+    "bvc_minimum_players": 1
+}
 ```
-    {
-        "bvc_access_token": "<YOUR_TOKEN_DEFINED_FROM_HCL_HERE>",
-        "bvc_server": "https://YOUR_BVC_SERVER_FQDN",
-        "bvc_debug": false
-    }
-```
 
-4. Update your config/default/permissions.json to have the following:
+| Key | Description |
+|---|---|
+| `bvc_access_token` | Must match `server.minecraft.access_token` in your BVC server's `config.hcl`. |
+| `bvc_server` | Public URL of your BVC server (no trailing slash, include port if non-443). |
+| `bvc_minimum_players` | Sets the minimum number of players BVC must see to broadcast data. Defaults to 1 |
 
-```
+4. Update `config/default/permissions.json` to grant the modules the pack uses:
+
+```json
 {
     "allowed_modules": [
-        "@minecraft/server-gametest",
         "@minecraft/server",
-        "@minecraft/server-ui",
         "@minecraft/server-admin",
         "@minecraft/server-editor",
-        "@minecraft/server-net"
+        "@minecraft/server-gametest",
+        "@minecraft/server-net",
+        "@minecraft/server-ui"
     ]
 }
 ```
 
-5. Ensure Beta APIs are enabled for your world.
-6. Update your world behavior packs file to enable the addon. The UUID is: `6fb24263-357a-407c-aebe-681f50b2de50` and the version is `[0, 0, 3]`
-7. Start BDS Server.
+5. Enable **Beta APIs** for your world.
+6. Add the pack to your world's behavior pack list. UUID `6fb24263-357a-407c-aebe-681f50b2de50`, version `[0, 0, 3]`.
+7. Start (or restart) BDS.
 
-----
+## Troubleshooting
 
-### Troubleshooting
-
-1. Set `content-log-console-output-enabled=true` in your server.properties file to see the connection event data. If you don't see `[BVC] Connecting to: <host>` then BDS isn't relaying player data to the server.
-2. Make sure you whitelist your players first in BVC Server so they can login to the app.
-3. BVC will only send player data if there's two or more people online as a bandwidth saving measure. You can override this by setting `bvc_debug` to `true` instead then restarting your server.
-4. Make sure `/api/config` is returning a valid JSON response to validate your server is up
-5. Query GET /api/position with your Token as `X-MC-Access-Token` to peek at player positions on the server. If this is empty then BDS isn't relaying position data.
+- Set `content-log-console-output-enabled=true` in `server.properties`. You should see `[BVC] Connecting to: <host>` on world load — if not, the pack isn't running or `bvc_server` is unset.
+- Whitelist players in BVC before they try to log in (see the [CLI guide](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Command-Line-Interface)).
+- As a bandwidth-saving measure, BVC may suppress position relays when only one player is online. Set `bvc_debug: true` to force relays for solo testing.
+- `GET /api/config` should return JSON — confirms the BVC server is reachable.
+- `GET /api/position` with header `X-MC-Access-Token: <your_token>` shows current player positions. An empty response means BDS isn't relaying.
 
 <!-- metadata
 title: "BDS Server Behavior Pack Installation"
 topic: bds-installation
 tags: rag
 -->
-

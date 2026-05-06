@@ -17,7 +17,7 @@ BVC supports two deployment modes:
 
 # Installation via Modrinth
 
-The Java servers [Modrinth](https://modrinth.com/mod/bedrock-voice-chat) for convenience.
+The Java mod is published on [Modrinth](https://modrinth.com/mod/bedrock-voice-chat) for both Fabric and PaperMC.
 
 # Fabric Servers
 
@@ -34,9 +34,9 @@ The Java servers [Modrinth](https://modrinth.com/mod/bedrock-voice-chat) for con
 
 ```json
 {
-  "bvc-server": "https://your-bvc-server-fqdn.tld:8444",
+  "bvc-server": "https://your-bvc-server-fqdn.tld",
   "access-token": "<REPLACE_WITH_YOUR_ACCESS_TOKEN>",
-  "minimum-players": 2,
+  "minimum-players": 1,
   "use-embedded-server": false
 }
 ```
@@ -45,20 +45,21 @@ The Java servers [Modrinth](https://modrinth.com/mod/bedrock-voice-chat) for con
 
 ```json
 {
-  "bvc-server": "https://your-server-address:8444",
+  "bvc-server": "https://your-server-address",
   "access-token": "<REPLACE_WITH_YOUR_ACCESS_TOKEN>",
-  "minimum-players": 2,
+  "minimum-players": 1,
   "use-embedded-server": true,
   "embedded-config": {
-    "http-port": 8444,
-    "quic-port": 8443,
-    "public-addr": "your.server.ip.address",
+    "http-port": 443,
+    "quic-port": 443,
     "broadcast-range": 32.0,
     "tls-certificate": "/path/to/certificate-chain.pem",
     "tls-key": "/path/to/private-key.pem",
     "tls-names": ["127.0.0.1", "your.server.ip.address", "your.domain.tld"],
     "tls-ips": ["127.0.0.1", "your.server.ip.address"],
-    "log-level": "info"
+    "log-level": "info",
+    "allow-audio-upload": false,
+    "allow-audio-delete": false
   }
 }
 ```
@@ -80,24 +81,23 @@ The Java servers [Modrinth](https://modrinth.com/mod/bedrock-voice-chat) for con
 **External Server Mode:**
 
 ```yaml
-bvc-server: "https://your-bvc-server-fqdn.tld:8444"
+bvc-server: "https://your-bvc-server-fqdn.tld"
 access-token: "<REPLACE_WITH_YOUR_ACCESS_TOKEN>"
-minimum-players: 2
+minimum-players: 1
 use-embedded-server: false
 ```
 
 **Embedded Server Mode:**
 
 ```yaml
-bvc-server: "https://your-server-address:8444"
+bvc-server: "https://your-server-address"
 access-token: "<REPLACE_WITH_YOUR_ACCESS_TOKEN>"
-minimum-players: 2
+minimum-players: 1
 use-embedded-server: true
 
 embedded:
-  http-port: 8444
-  quic-port: 8443
-  public-addr: "your.server.ip.address"
+  http-port: 443
+  quic-port: 443
   broadcast-range: 32.0
   tls-certificate: "/path/to/certificate-chain.pem"
   tls-key: "/path/to/private-key.pem"
@@ -109,13 +109,51 @@ embedded:
     - 127.0.0.1
     - your.server.ip.address
   log-level: info
+  allow-audio-upload: false
+  allow-audio-delete: false
 ```
+
+---
+
+# Configuration Reference
+
+All keys accept both `hyphen-case` and `camelCase`.
+
+### Top-level keys (`ModConfig`)
+
+| Key | Default | Description |
+|---|---|---|
+| `bvc-server` | — | URL of the BVC server. **Required in external mode.** |
+| `access-token` | — | Shared secret matching `server.minecraft.access_token` on the BVC server. **Required in external mode.** |
+| `minimum-players` | `1` | Position relays start once at least this many players are online. |
+| `use-embedded-server` | `false` | If `true`, runs the BVC server inside the game-server JVM. |
+| `embedded-config` | — | Required when `use-embedded-server: true`. |
+
+### `embedded-config` keys (`EmbeddedConfig`)
+
+| Key | Default | Description |
+|---|---|---|
+| `http-port` | `443` | HTTP/REST + login endpoint. |
+| `quic-port` | `443` | UDP/QUIC voice transport. |
+| `broadcast-range` | `32.0` | Max distance (blocks) at which audio is relayed. |
+| `tls-certificate` | `""` | Path to fullchain TLS PEM signed by a trusted CA (e.g. Let's Encrypt). |
+| `tls-key` | `""` | Path to TLS private key PEM. |
+| `tls-names` | `["localhost", "127.0.0.1"]` | SAN hostnames clients use to reach the server. |
+| `tls-ips` | `["127.0.0.1"]` | SAN IPs clients use to reach the server. |
+| `log-level` | `"info"` | `trace` / `debug` / `info` / `warn` / `error`. |
+| `assets-path` | — | Optional override for the assets directory. |
+| `allow-audio-upload` | `false` | Permit clients with the `audio_upload` permission. |
+| `allow-audio-delete` | `false` | Permit clients with the `audio_delete` permission. |
+
+> Embedded mode uses two separate certificate systems:
+> 1. **HTTPS TLS** — `tls-certificate` / `tls-key`, signed by a public CA so client apps trust it.
+> 2. **QUIC mTLS CA** — auto-generated and stored in the mod's data directory (`config/bedrock-voice-chat/` on Fabric, `plugins/BedrockVoiceChat/` on Paper). You don't manage this one.
 
 ---
 
 # Geyser Compatibility
 
-BVC runs on Geyser servers using a supported launcher such as Fabric or PaperMC. Configure your Java mod/plugin as you would normally, then have clients connect to your BVC server instance. Clients should be able to hear each other normally.
+BVC runs on Geyser servers using a supported launcher such as Fabric or PaperMC. Configure your Java mod/plugin as you would normally — Floodgate is auto-detected at runtime, so Bedrock players are matched to their raw Xbox gamertag with no extra config. See [Geyser Support](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Geyser-Support).
 
 ---
 

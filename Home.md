@@ -12,122 +12,86 @@
   <hr />
 </div>
 
-Welcome to Bedrock Voice Chat (BVC)! This is a proximity voice chat system for Minecraft Bedrock, Minecraft Java, and other games (such as Hytale) that lets players talk to each other based on how close they are in-game. BVC is cross-platform (works with both Bedrock and Java editions) and cross-device (supports PC, consoles, and mobile).
+Bedrock Voice Chat (BVC) is a proximity voice-chat system for Minecraft Bedrock, Minecraft Java, and other games (e.g. Hytale). Players hear each other based on in-game distance. BVC is cross-platform (Bedrock + Java) and cross-device (PC, mobile, console).
 
-### How You Can Support!
+## How BVC Works
 
-There's lots of ways you can support the development of Bedrock Voice Chat. Supporting BVC's development enables us to 
+BVC has three components:
 
-- Release new features faster
-- Address defects or other bugs more timely
-- Add support for more games
-- Add support for more launchers / loaders
-- and more
+1. **A server-side addon/mod** that relays player positions to the BVC server:
+   - Behavior pack for **Bedrock Dedicated Server (BDS)**, or
+   - **Fabric** / **PaperMC** mod for Java/Geyser servers, or
+   - the appropriate mod for other supported games (e.g. Hytale).
+2. **The BVC server** — a standalone Rust executable that handles all voice traffic. It runs **separately** from your Minecraft server.
+3. **Client apps** (Windows, iOS, Android) that connect directly to the BVC server.
 
-Supporters and Sponsors also get early access to new features before everyone else does, so it's a great deal for everyone! If you're curious about how you can support, be sure to check out the pinned discussion for more details at: https://github.com/Alaydriem/bedrock-voice-chat/discussions/31
+> The BVC server is **not** a plugin — it's a standalone executable. Most commercial Minecraft hosts won't let you run it alongside your game server, so you'll typically run BVC on your own VPS, dedicated box, or k8s cluster.
+>
+> **Exception:** the Java mod can run BVC **embedded** in-process. This is fine for small/always-on servers but not recommended for low-end hosts or hosts that suspend.
 
-Patreon: https://www.patreon.com/posts/i-made-proximity-147533371?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link
-YouTube Membership: https://www.youtube.com/channel/UCXgqRZv7bHsKzwYBrtA9DFA/join
+## Installation — In Order
 
-<hr />
+Video walkthrough: https://www.youtube.com/watch?v=0ciAc_d81a0
 
-### How BVC Works
+### 1. Install the addon/mod on your game server
 
-BVC consists of three separate components that work together:
+| Server type | Guide |
+|---|---|
+| Bedrock Dedicated Server | [BDS Server Pack Installation](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BDS-Server-Pack-Installation) |
+| Fabric / PaperMC (incl. Geyser) | [Minecraft Java Support](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Minecraft-Java-Support) |
+| Hytale | [Hytale Java Support](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Hytale-Java-Support) |
 
-1. The Server behavior pack or mod that installs on your Minecraft server. This tracks where players are in your game world and sends that positioning data to the BVC Server. You'll install either:
+All assets are on the [GitHub Releases](https://github.com/Alaydriem/bedrock-voice-chat/releases) page under **Assets**.
 
-- The behavior pack for Bedrock Dedicated Servers (BDS), OR
-- The Fabric mod for Java servers
-- An appropriate mod for your game
+### 2. Run the BVC server
 
-2. The BVC Server - a standalone application written in Rust that handles all the voice processing. This is the heart of the system and runs completely separate from your Minecraft server. It receives player positions from your game server and processes all the audio data from connected players. This is a mandatory component - nothing works without it running.
+Required unless you're using the Java mod's embedded mode. Follow the [BVC Server Installation](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation) guide. The server needs:
 
-3. The Client Apps (Windows, iOS, Android) that your players install on their devices. These apps connect directly to your BVC Server (not your Minecraft server) to send and receive voice data.
+- A reachable host (VPS, dedicated, k8s, or your own machine).
+- Public network reachability (port forward / firewall configured).
+- A domain or static IP.
+- A valid TLS certificate (Let's Encrypt / win-acme / any ACME).
+- A shared `access_token` configured in `config.hcl` and mirrored in your game-server addon/mod.
 
-Here's the important part: the BVC Server is NOT a plugin or mod - it's its own standalone executable that you need to run on a dedicated machine. Most commercial Minecraft hosting providers don't allow you to run custom executables like this, so you'll need to run it on your own hardware, a VPS, or a separate hosting service.
+### 3. Whitelist players
 
+BVC is deny-by-default. Operators whitelist players via the CLI before they can log into the client app. See [Logging In to Bedrock Voice Chat Client](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Logging-In-to-Bedrock-Voice-Chat-Client) and the [Command Line Interface](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Command-Line-Interface) reference.
 
-<hr />
+### 4. Distribute the client apps
 
-### Installation Steps - Follow This Order
+| Platform | Where |
+|---|---|
+| Windows | `bvc-windows-client-x64.exe` from [Releases](https://github.com/Alaydriem/bedrock-voice-chat/releases) — portable, no install. |
+| macOS / Linux desktop | Coming soon. |
+| Android | Early-access invites going out daily — see the pinned post in `#bedrock-voice-chat-discussion` on [Discord](https://discord.gg/MAHckcEATj). |
+| iOS / iPadOS | Released once we hit our funding goal (covers App Store legal/maintenance). Help via [Patreon](https://www.patreon.com/posts/i-made-proximity-147533371) or [YouTube Membership](https://www.youtube.com/channel/UCXgqRZv7bHsKzwYBrtA9DFA/join). |
+| Console (Xbox, Switch, PlayStation) | Use the mobile app — there is no on-console client. |
 
-If you're a visual person, there's also an installation video available over on Youtube: https://www.youtube.com/watch?v=0ciAc_d81a0
+## Troubleshooting
 
-#### Step 1: Install the addon or mod on your Minecraft server
+If voice isn't working, verify:
 
-Pick the guide that matches your server type:
+- The game-server addon/mod is installed and points at the correct BVC server URL.
+- The BVC server is running and publicly reachable (test `https://your.bvc-server.tld/api/config`).
+- Firewall + port forwarding are correct (TCP/UDP for both HTTP and QUIC ports).
+- Players are connecting to the **BVC server**, not your Minecraft server.
 
-Bedrock Dedicated Server: [BDS Server Pack Installation](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BDS-Server-Pack-Installation)
-Java/Fabric Server: [Minecraft Java Support](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Minecraft-Java-Support)
+Still stuck? Make sure all four steps above are complete before asking for help — the most common cause is the BVC server being unreachable. Help channels: [Discord](https://discord.gg/MAHckcEATj) or open a GitHub issue.
 
-All assets are available on the Github Releases page for the latest release. Be sure to scroll down to the `Assets` section to download the appropriate files for your platform.
+## Supporting BVC
 
-This step gets your game server ready to send player positioning data to the BVC Server.
+Sponsorship funds new features, faster bug fixes, support for more games and launchers, and platform releases (e.g. iOS). Supporters and Sponsors get early access to new features. Details: https://github.com/Alaydriem/bedrock-voice-chat/discussions/31
 
-#### Step 2: Set up and run the BVC Server
-
-This is mandatory - follow the [BVC Server Installation](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation) guide.
-
-The BVC Server needs to:
-
-- Run on a machine you have access to (your own computer, VPS, dedicated server, k8 cluster)
-- Be publicly accessible from the internet (requires port forwarding and firewall configuration)
-- Stay running whenever you want players to use voice chat
-- Have a domain name or static IP address that players can connect to
-- Have a valid TLS certificate issued to it via ACME or a certificate provider
-
-You'll need to configure it with an access token and tell your Minecraft server where the BVC Server is located.
-
-#### Step 3: Whitelist Your Players
-
-Once both your Minecraft server and BVC Server are running, operators can whitelist players following the guide here: [Logging In to Bedrock Voice Chat Client](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Logging-In-to-Bedrock-Voice-Chat-Client). Make sure you do this before inviting players
-
-#### Step 4: Have your players download and install the client apps.
-
-##### Desktop 
-
-Desktop players can download the `bvc-windows-client-x64.exe` app from the [Github Releases](https://github.com/Alaydriem/bedrock-voice-chat/releases) page. This is a portable, standalone executable you can run.
-
-Support for other platforms like MacOS and Linux will be coming soon.
-
-##### Console (Xbox, Switch, Playstation)
-
-Console players use the mobile app for voice chat. Please reference the mobile section.
-
-##### Mobile
-
-Console and Mobile players can access their apps through the Google Play and iOS App Store.
-
-###### Android
-
-Android Google Play Store invites for early testing are being sent out daily. Head over to [Discord](https://discord.gg/MAHckcEATj), join the #bedrock-voice-chat-discussion forum and see the pinned post for Android early access.
-
-###### iOS/iPad
-
-I'll release the iOS app once we reach our funding/membership goal. Right now we need Patreons, Youtube Memberships, or Twitch Subs at the Supporter or Sponsor level to help cover some of the legal and administrative costs with releasing and more importantly maintaning an iOS App Store release. 
-
-Patreon: https://www.patreon.com/posts/i-made-proximity-147533371?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link
-YouTube Membership: https://www.youtube.com/channel/UCXgqRZv7bHsKzwYBrtA9DFA/join
-
-If you want to help with that process the links are 👆. The sooner we reach that goal the sooner we can get that process going. The Supporter + Sponsor Tiers will be getting access to these additional feature first.
-
-<hr />
-
-#### Troubleshooting: If things aren't working, verify that:
-
-- Your Minecraft server addon/mod is installed and configured with the correct BVC Server address
-- The BVC Server is running and accessible from the internet
-- Your firewall and port forwarding are configured correctly
-- Players are connecting to the BVC Server (not your Minecraft server)
-
-Still stuck? Make sure you completed all three steps in order before asking for help. The most common issue is the BVC Server not being accessible or not running. Head over to [Discord](https://discord.gg/MAHckcEATj) for additional support, or open a Github issue.
+- Patreon: https://www.patreon.com/posts/i-made-proximity-147533371
+- YouTube Membership: https://www.youtube.com/channel/UCXgqRZv7bHsKzwYBrtA9DFA/join
 
 <!-- metadata
 title: "Getting Started with Bedrock Voice Chat"
 topic: getting-started
 tags: rag
 see_also:
+  - label: "BVC Server Installation"
+    url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation"
   - label: "Realms Support"
     url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/Realms-and-Multiplayer-Worlds"
   - label: "Local and Locally Hosted Worlds"
