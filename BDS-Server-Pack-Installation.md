@@ -2,12 +2,12 @@ Bedrock Voice Chat requires a server-side behavior pack to relay player position
 
 ## Installation
 
-1. Download the latest behavior pack from the [Github Releases](https://github.com/Alaydriem/bedrock-voice-chat/releases) page (`.zip` or `.mcpack`).
-2. Place the pack in your BDS instance's **root** `behavior_packs/` directory. Do **not** extract.
+1. Download the latest .mcaddon from the [Github Releases](https://github.com/Alaydriem/bedrock-voice-chat/releases) page (`.mcaddon') or from Curseforge/mcpedl
+2. Extract the pack and copy the resource_packs and behavior_packs to your servers resource_packs / behavior_packs folders
 
 > Never upload the pack to your `worlds/` folder — doing so can leak your BVC server URL and access token if the world is shared.
 
-3. If you are not using a pre-baked pack with credentials embedded, create or edit `config/default/variables.json`:
+3. Create or edit `config/default/variables.json`:
 
 ```json
 {
@@ -39,7 +39,7 @@ Bedrock Voice Chat requires a server-side behavior pack to relay player position
 ```
 
 5. Enable **Beta APIs** for your world.
-6. Add the pack to your world's behavior pack list. UUID `6fb24263-357a-407c-aebe-681f50b2de50`, version `[0, 0, 3]`.
+6. Add the pack to your world's behavior pack list. UUID `6fb24263-357a-407c-aebe-681f50b2de50`, version `[1, 0 , 510]`. Same with worlds resource packs.
 7. Start (or restart) BDS.
 
 ## Troubleshooting
