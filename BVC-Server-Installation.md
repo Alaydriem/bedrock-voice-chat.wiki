@@ -39,17 +39,11 @@ Mount your config.hcl + certificates to the data directory. BVC's configuration 
 
 ```hcl
 
-# This Configuration will work with Beta.2
-# Beta.1 Configuration can be accessed by viewing this page's history
+# This Configuration will work with Beta.11
 
 server {
-    # Set this to :443 for convenience. If you're proxying BVC you can change this, just be aware that clients will need to manually enter the port
-    port = 443
     tls {
         names = [
-            "127.0.0.1",
-            # Replace with your actual public IP(s)
-            "203.0.113.1",
             # The public hostname you want players to access Bedrock Voice Chat from
             "your.hostname.tld"
         ]
