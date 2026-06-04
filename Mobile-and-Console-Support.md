@@ -1,7 +1,9 @@
-Yes, Bedrock Voice Chat supports conole and mobile devices through the BVC mobile app. Players experience proximity chat using the app. Download the appropriate mobile app for you platform.
+Yes, Bedrock Voice Chat supports console and mobile devices through the BVC mobile app. Players experience proximity chat using the app when connected to BDS Server paired with a Bedrock Voice Chat Server.
 
-Android: https://discord.com/channels/1158951318166183936/1466978195797704918
-iOS: https://discord.com/channels/1158951318166183936/1466979760189079706
+Download the appropriate mobile app for you platform.
+
+- Android: https://discord.com/channels/1158951318166183936/1466978195797704918
+- iOS: https://discord.com/channels/1158951318166183936/1466979760189079706
 
 <!-- metadata
 title: "Can I use Bedrock Voice Chat on Xbox, Playstation, and/or Nintendo Switch?"
