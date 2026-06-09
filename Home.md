@@ -29,7 +29,28 @@ BVC has three components:
 >
 > **Exception:** the Java mod can run BVC **embedded** in-process. This is fine for small/always-on servers but not recommended for low-end hosts or hosts that suspend.
 
-## Installation — In Order
+## Realms + No-Net Support
+
+Realms and Servers that don't allow you to enable `@minecraft/server-net` are supported via the `no-net.mcaddon`, available on Github releases and Curseforge.
+
+### Supported Versions
+
+It is _extremely_ important to note that the no-net mod is version sensitive. You MUST install the correct mod version to the correct Bedrock server version for the mod to work. The support matrix is listed as follows.
+
+| Mod Version | Bedrock Version | Protocol |
+|-------------|-----------------|----------|
+| 1.0.0-beta.13 | 26.30.x | v975 |
+| 1.0.0-beta.? | 26.40.x | v1001 |
+| 1.0.0-beta.? | 26.50.x| v1011 |
+
+See the specific installation guides for more details.
+
+[Realms Installation Guide](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Bedrock-Realms-Support)
+[Aternos & Other no-networking Installation Guide](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Aternos-Support)
+
+> Note that you will STILL need to run through the Bedrock Dedicated Server Installation Process for Bedrock Voice Chat Server to use BVC on Aternos and Realms. This is NOT an optional step.
+
+## Bedrock Dedicated Server Installation
 
 Video walkthrough: https://www.youtube.com/watch?v=0ciAc_d81a0
 
