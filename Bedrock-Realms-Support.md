@@ -1,4 +1,4 @@
-Yes, starting with Bedrock Voice Chat 1.0.0-beta.13, Realms are supported
+Yes, starting with Bedrock Voice Chat 1.0.0-beta.14, Realms are supported
 
 ## How does it Work?
 Bedrock Voice Chat works with Aternos and similar hosting platforms through a combination of a custom mcaddon behavior pack for your server, and by directly intercepting and proxying Bedrock's internal network protocol. You Bedrock Voice Chat client will become your Minecraft Bedrock server, and relay all packets that arrive to it, through the client, which will enable Bedrock Voice Chat to facilitate player location data for speech, and jukebox events.
