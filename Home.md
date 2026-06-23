@@ -39,7 +39,7 @@ It is _extremely_ important to note that the no-net mod is version sensitive. Yo
 
 | Mod Version | Bedrock Version | Protocol |
 |-------------|-----------------|----------|
-| 1.0.0-beta.13 | 26.30.x | v975 |
+| 1.0.0-beta.15 | 26.30.x | v975 |
 | 1.0.0-beta.? | 26.40.x | v1001 |
 | 1.0.0-beta.? | 26.50.x| v1011 |
 
