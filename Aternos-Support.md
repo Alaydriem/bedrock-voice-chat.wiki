@@ -69,6 +69,20 @@ Then save the world to a directory of your choosing
 
 b) If you are on console, first make sure your DNS server in your console is set to the IP address of your Bedrock Voice Chat server for BOTH the primary and secondary IP address. The click on "Hive" under featured servers. You will be seamlessly redirected to your Aternos Server.
 
+> **Console requires the DNS responder, which is off by default.** Consoles cannot enter a custom server address, so they reach BVC by pointing DNS at your server. That responder is **disabled** unless the operator enables it:
+>
+> ```hcl
+> server {
+>     bedrock {
+>         dns {
+>             enabled = true
+>         }
+>     }
+> }
+> ```
+>
+> Port 53 must also be reachable from the console's network, and binding it needs elevated privileges (or `CAP_NET_BIND_SERVICE` on Linux). See [BVC Server Installation](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation#console-support-requires-the-dns-responder).
+
 > DO NOT ENTER YOUR ATERNOS SERVER ADDRESS. BEDROCK VOICE CHAT WILL NOT WORK IF YOU CONNECT DIRECTLY AND DO NOT USE THE PROXY CONNECT FEATURE
 
 16. Enjoy Minecraft with Bedrock Voice Chat on Aternos.

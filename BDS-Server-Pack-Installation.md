@@ -30,8 +30,6 @@ Bedrock Voice Chat requires a server-side behavior pack to relay player position
     "allowed_modules": [
         "@minecraft/server",
         "@minecraft/server-admin",
-        "@minecraft/server-editor",
-        "@minecraft/server-gametest",
         "@minecraft/server-net",
         "@minecraft/server-ui"
     ]
@@ -39,14 +37,22 @@ Bedrock Voice Chat requires a server-side behavior pack to relay player position
 ```
 
 5. Enable **Beta APIs** for your world.
-6. Add the pack to your world's behavior pack list. UUID `6fb24263-357a-407c-aebe-681f50b2de50`, version `[1, 0 , 510]`. Same with worlds resource packs.
+6. Add the pack to your world's behavior pack list, and the resource pack to the resource pack list. Use the UUID for the variant you installed:
+
+| Variant | Behavior pack UUID | Use when |
+|---|---|---|
+| **Full** | `6fb24263-357a-407c-aebe-681f50b2de50` | Bedrock Dedicated Server — `@minecraft/server-net` is available. |
+| **No-Net** | `508a43ed-b95e-40cf-98eb-d78f2d72caa4` | Realms, Aternos, and other hosts where `@minecraft/server-net` cannot be enabled. |
+
+Use the `version` from the `manifest.json` inside the pack you downloaded — it changes every release, so copying a version out of this page will eventually mismatch.
+
 7. Start (or restart) BDS.
 
 ## Troubleshooting
 
 - Set `content-log-console-output-enabled=true` in `server.properties`. You should see `[BVC] Connecting to: <host>` on world load — if not, the pack isn't running or `bvc_server` is unset.
 - Whitelist players in BVC before they try to log in (see the [CLI guide](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Command-Line-Interface)).
-- As a bandwidth-saving measure, BVC may suppress position relays when only one player is online. Set `bvc_debug: true` to force relays for solo testing.
+- As a bandwidth-saving measure, BVC suppresses position relays until `bvc_minimum_players` are online. That defaults to `1`, so solo testing works — but if you raised it, lower it back to `1` to test alone.
 - `GET /api/config` should return JSON — confirms the BVC server is reachable.
 - `GET /api/position` with header `X-MC-Access-Token: <your_token>` shows current player positions. An empty response means BDS isn't relaying.
 

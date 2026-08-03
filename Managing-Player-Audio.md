@@ -1,12 +1,16 @@
-As you use Bedrock Voice Chat, both nearby players and players in your dedicated audio group
+As you use Bedrock Voice Chat, you will hear both nearby players and players in your dedicated audio group.
 
-![Bedrock Voice Chat Main PAge](https://private-user-images.githubusercontent.com/630969/491993083-2e468dff-1843-45d5-8232-672818093d4a.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjEwODcyODAsIm5iZiI6MTc2MTA4Njk4MCwicGF0aCI6Ii82MzA5NjkvNDkxOTkzMDgzLTJlNDY4ZGZmLTE4NDMtNDVkNS04MjMyLTY3MjgxODA5M2Q0YS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMDIxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTAyMVQyMjQ5NDBaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1iN2ViZGE4YzIwMjI1M2ZlOWM3MDFiOGFlM2E1MDE1NWNkOWZjZjk3M2YyOGNiNTJiOTc1NGRlZjU5NjMzZjhjJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.EGMvqJFMr5OqxpdXgV4cA31SL7O9RlpQb9-OVH8NX2U)
+<!-- SCREENSHOT NEEDED: BVC dashboard showing the player list with proximity and group members. Previous embed expired 2025-10-21. -->
 
 ## Proximity Audio
 
 By default, you will only be able to hear players that are near you. BVC simulates full spatial audio by remapping the mono input from a given player into 3D coordinate space, based upon your orientation and position, and the orientation and position of the person your speaking to in-game.
 
-By default you will hear all players within 0-24 blocks at full volume, with volume decreasing to 0dB between 24 and 48 blocks away. Outside of this range, you will not be able to hear any players.
+By default you will hear all players within 0-24 blocks at full volume. Between 24 and 48 blocks their voice attenuates progressively — down to 40 dB quieter at the outer edge — and beyond 48 blocks you will not hear them at all.
+
+Stereo panning fades in between 8 and 24 blocks, so someone standing right beside you sounds centred rather than hard left or right.
+
+> Server operators can change all of these distances. See the `voice.spatial_audio` block in the [BVC Server Installation](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation) guide.
 
 ## Group Audio
 

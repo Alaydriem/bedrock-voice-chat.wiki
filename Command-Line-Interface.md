@@ -20,7 +20,7 @@ These apply to every subcommand.
 
 | Command | Flags | Auth | Transport | Description |
 |---|---|---|---|---|
-| `login` | `-p, --gamertag <name>` (env: `BVC_GAMERTAG`); `--code <code>` (prompted on stdin if omitted); `-g, --game <minecraft\|hytale>` (default `minecraft`) | none | `POST /api/auth/code` (ncryptf) | Redeems a one-time code for an mTLS cert bundle and persists it as a CLI identity. |
+| `login` | `-p, --gamertag <name>` (env: `BVC_GAMERTAG`); `--code <code>` (prompted on stdin if omitted); `-g, --game <minecraft>` (default `minecraft`) | none | `POST /api/auth/code` (ncryptf) | Redeems a one-time code for an mTLS cert bundle and persists it as a CLI identity. |
 | `logout` | (none) | mTLS | local | Deletes the active stored identity. |
 | `whoami` | (none) | mTLS | `GET /api/auth/introspect` | Prints the active identity, server URL, cert expiry, and effective permissions. |
 
@@ -36,8 +36,8 @@ These talk to the database directly. Run them on the same host as the server, wi
 
 | Command | Flags | Description |
 |---|---|---|
-| `admin bootstrap` | `-p, --player <name>`; `-g, --game <minecraft\|hytale>` | Grants admin to an existing player. Player must already exist (e.g. created by `admin generate-code` or auto-registered from a position event). |
-| `admin generate-code` | `-p, --player <name>`; `-g, --game <minecraft\|hytale>`; `-d, --duration <secs>` (default `3600`, max `86400`) | Generates a one-time login code. Creates the player record (with cert, keypair, signature) if it does not exist. Use this for the very first operator. |
+| `admin bootstrap` | `-p, --player <name>`; `-g, --game <minecraft>` | Grants admin to an existing player. Player must already exist (e.g. created by `admin generate-code` or auto-registered from a position event). |
+| `admin generate-code` | `-p, --player <name>`; `-g, --game <minecraft>`; `-d, --duration <secs>` (default `3600`, max `86400`) | Generates a one-time login code. Creates the player record (with cert, keypair, signature) if it does not exist. Use this for the very first operator. |
 
 ## User management (HTTP, mTLS)
 
@@ -45,20 +45,27 @@ All of these require an active admin identity (`whoami` should show `admin` in i
 
 | Command | Flags | Endpoint | Description |
 |---|---|---|---|
-| `user add` | `-p, --player <name>`; `-g, --game <minecraft\|hytale>` | `POST /api/admin/user` | Creates a player record with cert/keypair. 409 if the player already exists. |
-| `user banish` | `-p, --player <name>`; `-g, --game <minecraft\|hytale>`; `-b, --banish <true\|false>` (default `true`) | `PATCH /api/admin/user/banish` | Toggles the banished flag. `--banish false` reverses it. |
-| `user generate-code` | `-p, --player <name>`; `-g, --game <minecraft\|hytale>`; `-d, --duration <secs>` (default `3600`, max `86400`) | `POST /api/admin/user/code` | Generates a one-time login code for an existing player. Returns 404 if the player does not exist — use `user add` or `admin generate-code` first. |
+| `user add` | `-p, --player <name>`; `-g, --game <minecraft>` | `POST /api/admin/user` | Creates a player record with cert/keypair. 409 if the player already exists. |
+| `user banish` | `-p, --player <name>`; `-g, --game <minecraft>`; `-b, --banish <true\|false>` (default `true`) | `PATCH /api/admin/user/banish` | Toggles the banished flag. `--banish false` reverses it. |
+| `user generate-code` | `-p, --player <name>`; `-g, --game <minecraft>`; `-d, --duration <secs>` (default `3600`, max `86400`) | `POST /api/admin/user/code` | Generates a one-time login code for an existing player. Returns 404 if the player does not exist — use `user add` or `admin generate-code` first. |
 
 ## Permission management (HTTP, mTLS)
 
-Requires an active admin identity. Valid permission strings: `audio_upload`, `audio_delete`, `admin`.
+Requires an active admin identity. Valid permission strings: `audio_upload`, `audio_delete`, `admin`, `peer_link`.
+
+| Permission | Grants |
+|---|---|
+| `audio_upload` | Upload audio clips to the server's audio library. |
+| `audio_delete` | Delete audio clips from the library. |
+| `admin` | Full administrative access — user and permission management. |
+| `peer_link` | Establish cross-server peer links. **Early access.** |
 
 | Command | Flags | Endpoint | Description |
 |---|---|---|---|
-| `permission allow` | `-p, --player <name>`; `-g, --game <minecraft\|hytale>`; `--permission <name>` | `PUT /api/admin/permission` | Records an explicit allow override. |
-| `permission deny` | `-p, --player <name>`; `-g, --game <minecraft\|hytale>`; `--permission <name>` | `PUT /api/admin/permission` | Records an explicit deny override. |
-| `permission clear` | `-p, --player <name>`; `-g, --game <minecraft\|hytale>`; `--permission <name>` | `DELETE /api/admin/permission` | Removes the override; the permission falls back to the server's configured default. |
-| `permission list` | `-p, --player <name>`; `-g, --game <minecraft\|hytale>` | `GET /api/admin/permission/{game}` | Lists explicit overrides on a player. Empty output means the player is governed entirely by config defaults. |
+| `permission allow` | `-p, --player <name>`; `-g, --game <minecraft>`; `--permission <name>` | `PUT /api/admin/permission` | Records an explicit allow override. |
+| `permission deny` | `-p, --player <name>`; `-g, --game <minecraft>`; `--permission <name>` | `PUT /api/admin/permission` | Records an explicit deny override. |
+| `permission clear` | `-p, --player <name>`; `-g, --game <minecraft>`; `--permission <name>` | `DELETE /api/admin/permission` | Removes the override; the permission falls back to the server's configured default. |
+| `permission list` | `-p, --player <name>`; `-g, --game <minecraft>` | `GET /api/admin/permission/{game}` | Lists explicit overrides on a player. Empty output means the player is governed entirely by config defaults. |
 
 ## Bootstrapping a fresh deployment
 

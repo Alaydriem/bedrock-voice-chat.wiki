@@ -1,7 +1,7 @@
 Yes, starting with Bedrock Voice Chat 1.0.0-beta.15, Realms are supported
 
 ## How does it Work?
-Bedrock Voice Chat works with Aternos and similar hosting platforms through a combination of a custom mcaddon behavior pack for your server, and by directly intercepting and proxying Bedrock's internal network protocol. You Bedrock Voice Chat client will become your Minecraft Bedrock server, and relay all packets that arrive to it, through the client, which will enable Bedrock Voice Chat to facilitate player location data for speech, and jukebox events.
+Bedrock Voice Chat works with Realms through a combination of a custom mcaddon behavior pack for your server, and by directly intercepting and proxying Bedrock's internal network protocol. You Bedrock Voice Chat client will become your Minecraft Bedrock server, and relay all packets that arrive to it, through the client, which will enable Bedrock Voice Chat to facilitate player location data for speech, and jukebox events.
 
 ## Limitations
 Due to the limitations of Minecraft Bedrock's addon system, Bedrock Voice Chat is _extremely_ constrained in options for how to facilitate connectivity to Aternos, Realms, and other services. Consequently, this has a few side effects all players should be aware of:
@@ -21,7 +21,7 @@ The effort for supporting Realms is best-effort, and future Minecraft updates _m
 1. Install the Bedrock Voice Chat client from https://www.bedrockvoicechat.com#downloads for your device.
 2. Install and Configure Bedrock Voice Chat server. Follow the guide at: https://github.com/Alaydriem/bedrock-voice-chat/wiki#2-run-the-bvc-server
 
-> You must complete BOTH STEPS before you can install and configure the mod for Aternos.
+> You must complete BOTH STEPS before you can install and configure the mod for your Realm.
 
 3. Download and install the `no-net.mcaddon` package from Github Releases, specifically the `mods-` release: https://github.com/Alaydriem/bedrock-voice-chat/tags, or from Curseforge.
 
@@ -51,13 +51,27 @@ The effort for supporting Realms is best-effort, and future Minecraft updates _m
   * i) Enter the hostname of your BVC server and leave the port at 19132
   * i)) OR enter the IP listed under the `From another device on your LAN (phone, tablet)` section as your server address
 
-b) If you are on console, first make sure your DNS server in your console is set to the IP address of your Bedrock Voice Chat server for BOTH the primary and secondary IP address. The click on "Hive" under featured servers. You will be seamlessly redirected to your Aternos Server.
+b) If you are on console, first make sure your DNS server in your console is set to the IP address of your Bedrock Voice Chat server for BOTH the primary and secondary IP address. The click on "Hive" under featured servers. You will be seamlessly redirected to your Realm.
+
+> **Console requires the DNS responder, which is off by default.** Consoles cannot enter a custom server address, so they reach BVC by pointing DNS at your server. That responder is **disabled** unless the operator enables it:
+>
+> ```hcl
+> server {
+>     bedrock {
+>         dns {
+>             enabled = true
+>         }
+>     }
+> }
+> ```
+>
+> Port 53 must also be reachable from the console's network, and binding it needs elevated privileges (or `CAP_NET_BIND_SERVICE` on Linux). See [BVC Server Installation](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation#console-support-requires-the-dns-responder).
 
 <img  alt="Screenshot 2026-06-08 214222" src="https://github.com/user-attachments/assets/97f89468-5483-4b15-8939-09e000e0795b" />
 
 > BEDROCK VOICE CHAT WILL NOT WORK IF YOU CONNECT THROUGH THE `REALMS` TAB. YOU MUST USE REALMS CONNECT TO TAKE ADVANTAGE OF BEDROCK VOICE CHAT ON REALMS.
 
-12. Enjoy Minecraft with Bedrock Voice Chat on Aternos.
+12. Enjoy Minecraft with Bedrock Voice Chat on your Realm.
 
 <!-- metadata
 title: "Can I use Bedrock Voice Chat on Realms?"

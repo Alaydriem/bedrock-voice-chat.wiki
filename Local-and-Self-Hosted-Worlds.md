@@ -10,7 +10,7 @@ BVC needs a server-side addon (behavior pack or mod) installed on your Minecraft
 
 When you host a world locally from your game client (whether on PC, console, or mobile), there is no way to install server-side addons. The Minecraft game client does not support the `@minecraft/server-net` API that BVC relies on to transmit player data.
 
-This is the same fundamental limitation that prevents BVC from working on Realms and single player worlds.
+> **Realms are different.** Realms *are* supported, as of 1.0.0-beta.15, via the `no-net` behavior pack and the Realms Connect feature — see [Bedrock Realms Support](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Bedrock-Realms-Support). A Realm is a hosted server you can upload a world to, behavior pack included. A world hosted from your own game client is not, which is why the same approach cannot rescue it.
 
 ------
 
@@ -38,7 +38,7 @@ topic: local-worlds
 tags: rag
 see_also:
   - label: "Realms Support"
-    url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/Realms-and-Multiplayer-Worlds"
+    url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/Bedrock-Realms-Support"
   - label: "BVC Server Installation Guide"
     url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation"
   - label: "FAQ Discussion"

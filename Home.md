@@ -12,7 +12,7 @@
   <hr />
 </div>
 
-Bedrock Voice Chat (BVC) is a proximity voice-chat system for Minecraft Bedrock, Minecraft Java, and other games (e.g. Hytale). Players hear each other based on in-game distance. BVC is cross-platform (Bedrock + Java) and cross-device (PC, mobile, console).
+Bedrock Voice Chat (BVC) is a proximity voice-chat system for Minecraft Bedrock and Minecraft Java. Players hear each other based on in-game distance. BVC is cross-platform (Bedrock + Java) and cross-device (PC, mobile, console).
 
 ## How BVC Works
 
@@ -20,10 +20,9 @@ BVC has three components:
 
 1. **A server-side addon/mod** that relays player positions to the BVC server:
    - Behavior pack for **Bedrock Dedicated Server (BDS)**, or
-   - **Fabric** / **PaperMC** mod for Java/Geyser servers, or
-   - the appropriate mod for other supported games (e.g. Hytale).
+   - **Fabric** / **PaperMC** mod for Java/Geyser servers.
 2. **The BVC server** — a standalone Rust executable that handles all voice traffic. It runs **separately** from your Minecraft server.
-3. **Client apps** (Windows, iOS, Android) that connect directly to the BVC server.
+3. **Client apps** (Windows, macOS, Linux, iOS, Android) that connect directly to the BVC server.
 
 > The BVC server is **not** a plugin — it's a standalone executable. Most commercial Minecraft hosts won't let you run it alongside your game server, so you'll typically run BVC on your own VPS, dedicated box, or k8s cluster.
 >
@@ -35,13 +34,17 @@ Realms and Servers that don't allow you to enable `@minecraft/server-net` are su
 
 ### Supported Versions
 
-It is _extremely_ important to note that the no-net mod is version sensitive. You MUST install the correct mod version to the correct Bedrock server version for the mod to work. The support matrix is listed as follows.
+It is _extremely_ important to note that the no-net mod is version sensitive. You MUST install the correct mod version to the correct Bedrock server version for the mod to work.
 
-| Mod Version | Bedrock Version | Protocol |
-|-------------|-----------------|----------|
-| 1.0.0-beta.15 | 26.30.x | v975 |
-| 1.0.0-beta.? | 26.40.x | v1001 |
-| 1.0.0-beta.? | 26.50.x| v1011 |
+The Bedrock protocol versions this build speaks are:
+
+| Protocol | Minecraft Bedrock |
+|----------|-------------------|
+| v944 | 1.26.12 |
+| v975 | 1.26.20 |
+| v1001 | 1.26.30 |
+
+**1.26.30 (protocol v1001) is the newest release supported.** Newer Bedrock versions are not supported until the protocol has been reverse-engineered and a build ships — see [Aternos Support](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Aternos-Support#limitations) for why this lags each Minecraft release.
 
 See the specific installation guides for more details.
 
@@ -61,7 +64,6 @@ Video walkthrough: https://www.youtube.com/watch?v=0ciAc_d81a0
 |---|---|
 | Bedrock Dedicated Server | [BDS Server Pack Installation](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BDS-Server-Pack-Installation) |
 | Fabric / PaperMC (incl. Geyser) | [Minecraft Java Support](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Minecraft-Java-Support) |
-| Hytale | [Hytale Java Support](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Hytale-Java-Support) |
 
 All assets are on the [GitHub Releases](https://github.com/Alaydriem/bedrock-voice-chat/releases) page under **Assets**.
 
@@ -72,7 +74,7 @@ Required unless you're using the Java mod's embedded mode. Follow the [BVC Serve
 - A reachable host (VPS, dedicated, k8s, or your own machine).
 - Public network reachability (port forward / firewall configured).
 - A domain or static IP.
-- A valid TLS certificate (Let's Encrypt / win-acme / any ACME).
+- A valid TLS certificate. BVC can obtain and renew one for you over ACME DNS-01 (Cloudflare or acme-dns) — see [Automatic TLS](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation#automatic-tls-acme-dns-01). You can also supply your own PEM files.
 - A shared `access_token` configured in `config.hcl` and mirrored in your game-server addon/mod.
 
 ### 3. Whitelist players
@@ -83,10 +85,11 @@ BVC is deny-by-default. Operators whitelist players via the CLI before they can 
 
 | Platform | Where |
 |---|---|
-| Windows | `bvc-windows-client-x64.exe` from [Releases](https://github.com/Alaydriem/bedrock-voice-chat/releases) — portable, no install. |
-| macOS / Linux desktop | Coming soon. |
-| Android | Early-access invites going out daily — see the pinned post in `#bedrock-voice-chat-discussion` on [Discord](https://discord.gg/MAHckcEATj). |
-| iOS / iPadOS | Released once we hit our funding goal (covers App Store legal/maintenance). Help via [Patreon](https://www.patreon.com/posts/i-made-proximity-147533371) or [YouTube Membership](https://www.youtube.com/channel/UCXgqRZv7bHsKzwYBrtA9DFA/join). |
+| Windows | [Direct download](https://www.bedrockvoicechat.com/downloads/latest/windows.exe), or from [Releases](https://github.com/Alaydriem/bedrock-voice-chat/releases). |
+| Linux | `.deb` and AppImage on [Releases](https://github.com/Alaydriem/bedrock-voice-chat/releases). |
+| macOS | [TestFlight](https://testflight.apple.com/join/JSG7bVqC) — one build covers macOS and iOS. |
+| iOS / iPadOS | [TestFlight](https://testflight.apple.com/join/JSG7bVqC). |
+| Android | Open beta on [Google Play](https://play.google.com/store/apps/details?id=com.alaydriem.bvc.client). |
 | Console (Xbox, Switch, PlayStation) | Use the mobile app — there is no on-console client. |
 
 ## Troubleshooting
@@ -115,7 +118,7 @@ see_also:
   - label: "BVC Server Installation"
     url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation"
   - label: "Realms Support"
-    url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/Realms-and-Multiplayer-Worlds"
+    url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/Bedrock-Realms-Support"
   - label: "Local and Locally Hosted Worlds"
     url: "https://github.com/Alaydriem/bedrock-voice-chat/wiki/Local-and-Self-Hosted-Worlds"
 -->

@@ -157,13 +157,11 @@ BVC runs on Geyser servers using a supported launcher such as Fabric or PaperMC.
 
 ---
 
-# Simple Voice Chat Integration
-
-Currently Bedrock Voice Chat does not integrate with simple voice chat, however Java and Bedrock players can communicate across games using the plugins listed here, and the Bedrock Voice Chat apps.
-
 # Support
 
-Please report any issues with Java mods or plugins as [GitHub issues](https://github.com/your-repo/issues).
+Please report any issues with Java mods or plugins as [GitHub issues](https://github.com/Alaydriem/bedrock-voice-chat/issues).
+
+See also: [Does Bedrock Voice Chat Work with Simple Voice Chat?](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Simple-Voice-Chat-Integration)
 
 <!-- metadata
 title: "Minecraft Java Server Support for BVC"

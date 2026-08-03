@@ -20,19 +20,33 @@ On Windows, both the default Windows audio drivers and ASIO drivers are supporte
 
 If you are not using a VST chain or any system noise filtering, BVC provides a built-in noise-gate that functions identically to OBS' noise-gate filter in audio settings. The defaults values provide a "good enough for most" set of settings to eliminate any background noise and hum from you ambient environment, such as fans, mouse clicks, and keyboard clicking. The adjustment dials can be used to fine tune the noise gate
 
-#### Deep Filter Net
+## Keybinds
 
-BVC also comes with a "AI" audio filtering model that can help filter out unwanted noise as well.
+The Keybinds page lets you bind global shortcuts, which work while Minecraft has focus:
 
-> This feature is currently in Alpha, and requires access to special build parameters to access.
+| Action | Description |
+|---|---|
+| Toggle Mute | Stop and resume transmitting your microphone. |
+| Toggle Deafen | Mute and unmute all incoming audio. |
+| Toggle Recording | Start and stop a recording session. |
+| Push to Talk | Transmit only while the bound key is held. |
 
 ## Recording Settings
 
-Audio recordings enable you to download previously recorded audio settings, and export individual players to dedicated WAV or MP3 audio files
+Audio recordings let you review past sessions and export individual players to separate audio files — either BWAV (`.wav`) or MP4 with Opus audio. See [Recording](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Recording) for the full workflow.
 
 <img alt="Screenshot 2025-10-21 203102" src="https://github.com/user-attachments/assets/a932edf7-38de-4559-9991-7b580ef1eaaa" />
 
-> This feature is currently in Alpha, and requires access to a special build of BVC to access.
+## Other Settings Pages
+
+| Page | What it does |
+|---|---|
+| Account | Your signed-in identity and connected servers. |
+| Audio Library | Upload and manage audio clips. Requires the `audio_upload` permission. |
+| Proxy Connect | Connect to Aternos and other no-net hosts. See [Aternos Support](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Aternos-Support). |
+| Realms Connect | Connect to a Realm. See [Bedrock Realms Support](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Bedrock-Realms-Support). |
+| WebSocket | Local control API, used by the [Stream Deck app](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Stream-Deck-App). |
+| About | Version and build information. |
 
 <!-- metadata
 title: "BVC Client Settings"

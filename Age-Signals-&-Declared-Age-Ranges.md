@@ -47,6 +47,44 @@ Not at this time. If you would like this feature, please create a Github issue o
 
 ## How do I unlock Bedrock Voice Chat for them?
 
+Bedrock Voice Chat cannot unlock this itself, and there is no override inside the app. BVC only *asks* your platform whether the signed-in user is above the server's minimum age — the answer comes from Google or Apple, and it is changed in their parental-control settings, not ours.
+
+Once the platform reports a different answer, restart Bedrock Voice Chat and it will re-check.
+
 ### Android
 
+Age Signals are derived from the Google account signed in on the device and any supervision applied to it through Google Family Link.
+
+1. In **Family Link**, open the child's profile.
+2. Confirm the child's birth date is correct — an incorrect birth date is the most common cause of an unexpected block.
+3. Grant the parental consent Google prompts for when a supervised account uses an app with communication features.
+
+If the account is not supervised and the birth date is correct, the block is coming from the server's minimum age rather than from Google. Ask the server operator what they have set.
+
+Google's documentation: [Family Link Help](https://support.google.com/families).
+
 ### iOS
+
+Declared Age Ranges come from the Apple Account's date of birth and any Family Sharing supervision.
+
+1. In **Settings → Family**, open the child's account.
+2. Confirm the date of birth is correct.
+3. Review **Screen Time → Content & Privacy Restrictions** and allow the app to access the declared age range when prompted.
+
+As on Android, if the account is not part of a Family Sharing group and the date of birth is correct, the restriction is the server's minimum age rather than Apple's.
+
+Apple's documentation: [Family Sharing](https://support.apple.com/en-us/HT201060).
+
+## For server operators
+
+The minimum age is yours to set, in `config.hcl`:
+
+```hcl
+server {
+    age {
+        minimum = 13
+    }
+}
+```
+
+`0` disables the check entirely. Any other value is clamped to 13–18. If you do not set it, it defaults to **13**. See [BVC Server Installation](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation).

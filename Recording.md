@@ -12,7 +12,7 @@ Recorded sessions capture both position data and group data. Once your session i
 ## Recordings Tab
 <img width="1336" height="801" alt="Screenshot 2025-11-24 225353" src="https://github.com/user-attachments/assets/d039af53-7db8-40cd-9d51-5333cb5eb6b5" />
 
-The recordings page enables you view all recent recordings, view all participants, delete recordings, and export them as bwav (.wav) files to disk. By default, exporting recording will export all participants as separate files. Expanding the dropdown to view all participants will let you select which participants you want to export as part of the recording session.
+The recordings page enables you view all recent recordings, view all participants, delete recordings, and export them to disk. By default, exporting a recording will export all participants as separate files. Expanding the dropdown to view all participants will let you select which participants you want to export as part of the recording session.
 
 Recordings can easily be deleted from this menu as well.
 
@@ -22,10 +22,14 @@ Once a recording is exported, it will open the folder where your records are sto
 %localappdata%/com.alaydriem.bvc.client/recordings/<session_uuid>/renders
 ```
 
-Wav files can be _particularly_ large since bwav data is effectively raw PCM. Be sure to clean up old files, and break up recordings into smaller sessions to avoid render disk fill. A 30s wav file can easily take up between 5-15 Mb of data, per player. Meaning a 2 hour session with 6 participants can
-render up to 7-21 GB of Wav files.
+## Export formats
 
-Additional renderers will be added soon to assist with PCM size.
+| Format | Notes |
+|---|---|
+| **BWAV** (`.wav`) | Broadcast WAV with timecode. Effectively raw PCM — large, but lossless and accepted by every editor. |
+| **MP4 / Opus** | Opus audio in an MP4 container, with timecode. Dramatically smaller than BWAV. Prefer this unless your editor specifically needs PCM. |
+
+BWAV files can be _particularly_ large since the data is effectively raw PCM. A 30s wav file can easily take up between 5-15 Mb of data, per player — meaning a 2 hour session with 6 participants can render 7-21 GB. Be sure to clean up old files, break recordings into smaller sessions, or export to MP4/Opus instead.
 
 <!-- metadata
 title: "Recording Voice Chat Sessions"
