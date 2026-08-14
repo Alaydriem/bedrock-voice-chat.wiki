@@ -85,6 +85,16 @@ b) If you are on console, first make sure your DNS server in your console is set
 
 > DO NOT ENTER YOUR ATERNOS SERVER ADDRESS. BEDROCK VOICE CHAT WILL NOT WORK IF YOU CONNECT DIRECTLY AND DO NOT USE THE PROXY CONNECT FEATURE
 
+16. Whitelist your players 
+
+BVC is deny-by-default. Aternos must explicitly whitelist your players
+
+```bash
+bedrock-voice-chat-server user add --player <gamertag> --game minecraft
+```
+
+See the [Command Line Interface](https://github.com/Alaydriem/bedrock-voice-chat/wiki/Command-Line-Interface) page for the full CLI reference (login codes, permission management, bootstrapping the first admin).
+
 16. Enjoy Minecraft with Bedrock Voice Chat on Aternos.
 
 <!-- metadata
