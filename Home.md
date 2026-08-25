@@ -74,7 +74,7 @@ Required unless you're using the Java mod's embedded mode. Follow the [BVC Serve
 - A reachable host (VPS, dedicated, k8s, or your own machine).
 - Public network reachability (port forward / firewall configured).
 - A domain or static IP.
-- A valid TLS certificate. BVC can obtain and renew one for you over ACME DNS-01 (Cloudflare or acme-dns) — see [Automatic TLS](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation#automatic-tls-acme-dns-01). You can also supply your own PEM files.
+- A valid TLS certificate from a publicly trusted CA, supplied as your own PEM files — self-signed certificates are refused by the client apps. See [Obtaining a TLS certificate](https://github.com/Alaydriem/bedrock-voice-chat/wiki/BVC-Server-Installation#obtaining-a-tls-certificate).
 - A shared `access_token` configured in `config.hcl` and mirrored in your game-server addon/mod.
 
 ### 3. Whitelist players
