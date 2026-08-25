@@ -37,7 +37,7 @@ These talk to the database directly. Run them on the same host as the server, wi
 | Command | Flags | Description |
 |---|---|---|
 | `admin bootstrap` | `-p, --player <name>`; `-g, --game <minecraft>` | Grants admin to an existing player. Player must already exist (e.g. created by `admin generate-code` or auto-registered from a position event). |
-| `admin generate-code` | `-p, --player <name>`; `-g, --game <minecraft>`; `-d, --duration <secs>` (default `3600`, max `86400`) | Generates a one-time login code. Creates the player record (with cert, keypair, signature) if it does not exist. Use this for the very first operator. |
+| `admin generate-code` | `-p, --player <name>`; `-g, --game <minecraft>`; `-d, --duration <secs>` (default `3600`); `--ephemeral <true\|false>` (default `true`) | Generates a login code. Creates the player record (with cert, keypair, signature) if it does not exist. Use this for the very first operator. Being DB-direct, it is not bound by the 86400-second ceiling the HTTP route enforces. |
 
 ## User management (HTTP, mTLS)
 
@@ -47,7 +47,7 @@ All of these require an active admin identity (`whoami` should show `admin` in i
 |---|---|---|---|
 | `user add` | `-p, --player <name>`; `-g, --game <minecraft>` | `POST /api/admin/user` | Creates a player record with cert/keypair. 409 if the player already exists. |
 | `user banish` | `-p, --player <name>`; `-g, --game <minecraft>`; `-b, --banish <true\|false>` (default `true`) | `PATCH /api/admin/user/banish` | Toggles the banished flag. `--banish false` reverses it. |
-| `user generate-code` | `-p, --player <name>`; `-g, --game <minecraft>`; `-d, --duration <secs>` (default `3600`, max `86400`) | `POST /api/admin/user/code` | Generates a one-time login code for an existing player. Returns 404 if the player does not exist — use `user add` or `admin generate-code` first. |
+| `user generate-code` | `-p, --player <name>`; `-g, --game <minecraft>`; `-d, --duration <secs>` (default `3600`, max `86400`); `--ephemeral <true\|false>` (default `true`) | `POST /api/admin/user/code` | Generates a login code for an existing player. Returns 404 if the player does not exist — use `user add` or `admin generate-code` first. A duration of `0` or one above `86400` is rejected with 400. |
 
 ## Permission management (HTTP, mTLS)
 
